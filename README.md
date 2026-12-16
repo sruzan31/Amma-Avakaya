@@ -39,3 +39,4 @@ An immersive, 60fps 3D animated e-commerce experience for **Amma Avakaya**, an a
 - `data/` — `products.json` (27 bilingual products), `reviews.json`, `recipes.json`
 - `messages/` — `te.json` (Telugu) and `en.json` (English)
 - `lib/` — Zustand store (`store.ts`), i18n provider (`i18n-provider.tsx`), device capability detection (`device.ts`)
+# Amma-Avakaya
