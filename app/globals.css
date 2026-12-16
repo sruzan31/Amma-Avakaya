@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf8ee;
+  --foreground: #3b2314;
+  --chilli: #b3261e;
+  --chilli-dark: #8a1b14;
+  --chilli-light: #d93829;
+  --turmeric: #f2a900;
+  --mustard-gold: #d49b27;
+  --mango-green: #5c7a29;
+  --banana-leaf: #2e5a27;
+  --cream: #fdf8ee;
+  --cream-dark: #f4e9d5;
+  --clay: #3b2314;
+  --clay-light: #5e3a24;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-chilli: var(--chilli);
+  --color-chilli-dark: var(--chilli-dark);
+  --color-chilli-light: var(--chilli-light);
+  --color-turmeric: var(--turmeric);
+  --color-mustard-gold: var(--mustard-gold);
+  --color-mango-green: var(--mango-green);
+  --color-banana-leaf: var(--banana-leaf);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-clay: var(--clay);
+  --color-clay-light: var(--clay-light);
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Synced via Lenis + GSAP ticker */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--clay);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--chilli);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--chilli-dark);
+}
+
+/* Subtle Kalamkari-inspired dot background pattern */
+.bg-kalamkari-subtle {
+  background-image: radial-gradient(rgba(179, 38, 30, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(212, 155, 39, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Marquee animation using GPU transform only */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# అమ్మ ఆవకాయ | Amma Avakaya — 3D Bilingual Telugu Pickle Storefront
+
+An immersive, 60fps 3D animated e-commerce experience for **Amma Avakaya**, an authentic Andhra & Telangana pickle (*pachadi*), podulu, and traditional sweets brand.
+
+## Tech Stack
+- **Framework**: Next.js 16 (App Router) + TypeScript + Tailwind CSS v4
+- **3D Graphics**: Three.js via `@react-three/fiber` & `@react-three/drei` (procedural ceramic *bharani* jar, custom GLSL oil-glisten shader, instanced spice particles, interactive 3D gift box unboxing, and `OrbitControls` product viewer)
+- **Animations**: GSAP + ScrollTrigger (pinned "From Farm to Jar" scroll story), Framer Motion (curtain page transitions, cart drawer, micro-interactions), Lenis (smooth inertia scrolling)
+- **State & i18n**: Zustand (persisted cart & coupon state) + `next-intl` (Telugu default with instant English toggle)
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure environment variables**:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Production build**:
+   ```bash
+   npm run build && npm start
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Folder Structure
+- `app/` — Next.js App Router pages (`/`, `/products`, `/products/[slug]`, `/story`, `/gifts`, `/recipes`, `/checkout`, `/order-success`, `sitemap.ts`, `robots.ts`)
+- `components/3d/` — Procedural 3D *bharani* jar, GLSL oil-glisten shader, instanced spice particles, hero/story/gift scenes, and low-end 2D fallback
+- `components/sections/` — Hero, Pinned Scroll Story, Product Range, Seasonal Countdown, Gift Boxes, Recipes, Testimonials & NRI Delivery Map, Footer
+- `components/ui/` — Preloader, Custom Chilli Cursor, Navbar, Cart Drawer, Fly-to-Cart overlay, Product Card, SplitText, Muggu Border
+- `data/` — `products.json` (27 bilingual products), `reviews.json`, `recipes.json`
+- `messages/` — `te.json` (Telugu) and `en.json` (English)
+- `lib/` — Zustand store (`store.ts`), i18n provider (`i18n-provider.tsx`), device capability detection (`device.ts`)

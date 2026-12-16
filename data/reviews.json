@@ -1,0 +1,56 @@
+[
+  {
+    "id": "rev-1",
+    "name": "Lakshmi Narayana",
+    "location": "Hyderabad, Telangana",
+    "rating": 5,
+    "productSlug": "mango-avakaya",
+    "textTe": "మా అమ్మమ్మ చేసిన ఆవకాయ రుచి మళ్ళీ గుర్తొచ్చింది! వేడి అన్నంలో నెయ్యి వేసుకుని తింటే స్వర్గమే.",
+    "textEn": "Brought back memories of my grandmother's Avakaya! With steaming rice and ghee, it is pure heaven."
+  },
+  {
+    "id": "rev-2",
+    "name": "Sravani Reddy",
+    "location": "Dallas, USA",
+    "rating": 5,
+    "productSlug": "gongura",
+    "textTe": "అమెరికాకు ఒక్క చుక్క నూనె కూడా లీక్ కాకుండా ప్యాకింగ్ చేశారు. గోంగూర పచ్చడి అద్భుతంగా ఉంది.",
+    "textEn": "Delivered to Dallas without a single drop of oil leakage. The Gongura pachadi tastes just like home in Vijayawada."
+  },
+  {
+    "id": "rev-3",
+    "name": "Venkatesh Rao",
+    "location": "Vijayawada, AP",
+    "rating": 5,
+    "productSlug": "prawns-pickle",
+    "textTe": "గోదావరి రొయ్యల పచ్చడిలో రొయ్యలు చాలా తాజాగా, పెద్దవిగా ఉన్నాయి. మసాలా సరిగ్గా కుదిరింది.",
+    "textEn": "The Godavari Prawns pickle has generous, tender prawns and spot-on coastal spice balance."
+  },
+  {
+    "id": "rev-4",
+    "name": "Anitha Sharma",
+    "location": "London, UK",
+    "rating": 5,
+    "productSlug": "kandi-podi",
+    "textTe": "లండన్ చలిలో కంది పొడి, వేడి అన్నం, నెయ్యి — మా పిల్లలకు కూడా ఎంతో నచ్చింది!",
+    "textEn": "In London's cold weather, Kandi Podi with hot rice and ghee is our family's comfort ritual."
+  },
+  {
+    "id": "rev-5",
+    "name": "Prasad Varma",
+    "location": "Visakhapatnam, AP",
+    "rating": 5,
+    "productSlug": "chicken-pickle",
+    "textTe": "కోడి పచ్చడి కారం, నూనె, ఉప్పు అన్నీ సమపాళ్లలో ఉన్నాయి. అసలైన ఆంధ్ర రుచి.",
+    "textEn": "Perfect balance of spice, oil, and tenderness in the Chicken Pickle. Authentic Andhra craft."
+  },
+  {
+    "id": "rev-6",
+    "name": "Divya & Karthik",
+    "location": "Dubai, UAE",
+    "rating": 5,
+    "productSlug": "pootharekulu",
+    "textTe": "దీపావళికి గిఫ్ట్ బాక్స్ ఆర్డర్ చేశాము. ఆత్రేయపురం పూతరేకులు, ఆవకాయ రెండూ సూపర్!",
+    "textEn": "Ordered festive gift boxes to Dubai for Diwali. Both the Pootharekulu and Avakaya were a huge hit!"
+  }
+]

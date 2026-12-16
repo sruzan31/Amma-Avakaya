@@ -1,0 +1,82 @@
+[
+  {
+    "id": "avakaya-annam",
+    "titleEn": "Avakaya Annam (The Soulful First Bite)",
+    "titleTe": "వేడి వేడి ఆవకాయ అన్నం",
+    "prepTime": "3 mins",
+    "pickleUsed": "Classic Mango Avakaya",
+    "color": "#B3261E",
+    "stepsEn": [
+      "Serve piping hot sona masoori rice onto a fresh banana leaf.",
+      "Make a small well in the center and pour 2 generous spoons of pure cow ghee.",
+      "Add 1 tbsp of Classic Mango Avakaya with extra spicy red masala oil (oora).",
+      "Mix gently with your fingers and pair with crispy appadam or curd!"
+    ],
+    "stepsTe": [
+      "తాజా అరిటాకులో పొగలు కక్కే వేడి వేడి సోనా మసూరి అన్నం వడ్డించండి.",
+      "మధ్యలో చిన్న గుంట చేసి రెండు చెంచాల స్వచ్ఛమైన ఆవు నెయ్యి వేయండి.",
+      "ఒక పెద్ద చెంచా మామిడి ఆవకాయ ముక్క, కమ్మని ఊట (నూనె) కలపండి.",
+      "చేతితో కలుపుకుని కరకరలాడే అప్పడం లేదా పెరుగుతో ఆస్వాదించండి!"
+    ]
+  },
+  {
+    "id": "gongura-mutton",
+    "titleEn": "Instant Gongura Mutton Bowl",
+    "titleTe": "గోంగూర మటన్ కాంబో",
+    "prepTime": "10 mins",
+    "pickleUsed": "Andhra Gongura Pachadi",
+    "color": "#2E5A27",
+    "stepsEn": [
+      "Sauté sliced shallots and green chillies in 1 tsp gingelly oil.",
+      "Toss in 2 tbsp of Amma's Andhra Gongura Pachadi for an instant tangy base.",
+      "Fold in slow-cooked mutton or pan-seared paneer cubes.",
+      "Serve alongside bagara rice or crispy jowar roti."
+    ],
+    "stepsTe": [
+      "ఒక చెంచా నువ్వుల నూనెలో ఉల్లిపాయలు, పచ్చిమిర్చి వేయించండి.",
+      "అందులో 2 చెంచాల అమ్మ ఆంధ్ర గోంగూర పచ్చడి వేసి కలపండి.",
+      "ఉడికించిన మటన్ ముక్కలు (లేదా పనీర్) వేసి 3 నిమిషాలు మగ్గనివ్వండి.",
+      "బగారా అన్నం లేదా జొన్న రొట్టెతో వేడివేడిగా వడ్డించండి."
+    ]
+  },
+  {
+    "id": "pesarattu-allam",
+    "titleEn": "Crispy Pesarattu with Allam Pachadi",
+    "titleTe": "పెసరట్టు & అల్లం పచ్చడి",
+    "prepTime": "5 mins",
+    "pickleUsed": "Sweet & Tangy Ginger (Allam) Pachadi",
+    "color": "#5C7A29",
+    "stepsEn": [
+      "Spread fermented green moong batter thin on a hot cast-iron tawa.",
+      "Sprinkle finely chopped onions, ginger, and cumin; drizzle ghee.",
+      "Fold crisp and serve immediately with a generous dollop of Allam Pachadi.",
+      "Add a side of Upma inside for the iconic MLA Pesarattu!"
+    ],
+    "stepsTe": [
+      "వేడి పెనంపై పెసరపిండిని పల్చగా దోసెలా వేయండి.",
+      "సన్నగా తరిగిన ఉల్లిపాయలు, అల్లం, జీలకర్ర చల్లి నెయ్యి వేయండి.",
+      "కరకరలాడే పెసరట్టును కమ్మని అల్లం పచ్చడితో వడ్డించండి.",
+      "లోపల ఉప్మా పెడితే అచ్చమైన MLA పెసరట్టు సిద్ధం!"
+    ]
+  },
+  {
+    "id": "kandi-podi-idli",
+    "titleEn": "Ghee-Soaked Kandi Podi Idli",
+    "titleTe": "నెయ్యి కంది పొడి ఇడ్లీ",
+    "prepTime": "4 mins",
+    "pickleUsed": "Guntur Kandi Podi",
+    "color": "#D49B27",
+    "stepsEn": [
+      "Steam fluffy mallige idlis and place them on a warm plate.",
+      "Spoon melted cow ghee generously over each idli.",
+      "Dust 2 tbsp of Guntur Kandi Podi or Nalla Karam Idli Podi on top.",
+      "Enjoy the nutty, melt-in-mouth comfort breakfast!"
+    ],
+    "stepsTe": [
+      "మల్లెపువ్వు లాంటి మెత్తని ఇడ్లీలను వేడిగా ప్లేట్‌లోకి తీసుకోండి.",
+      "ప్రతి ఇడ్లీపై కరిగించిన ఆవు నెయ్యిని ధారాళంగా వేయండి.",
+      "పైనుంచి 2 చెంచాల గుంటూరు కంది పొడి చల్లండి.",
+      "నోట్లో కరిగిపోయే కమ్మని అల్పాహారాన్ని ఆస్వాదించండి!"
+    ]
+  }
+]
