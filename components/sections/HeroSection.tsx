@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SplitText } from "@/components/ui/SplitText";
@@ -13,23 +12,49 @@ import { MugguBorder } from "@/components/ui/MugguBorder";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const JAR_BLUR_DATA_URL =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjRjNFOEQ0Ii8+PC9zdmc+";
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const jarWrapRef = useRef<HTMLDivElement>(null);
+  const entranceRef = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const scrollWrapRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
 
-  // Smooth GSAP ScrollTrigger close-up zoom as user scrolls toward story section
+  // Pause continuous jar animation when hero is off-screen
   useEffect(() => {
     const section = sectionRef.current;
-    const jarWrap = jarWrapRef.current;
-    if (!section || !jarWrap) return;
+    if (!section) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    obs.observe(section);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const entrance = entranceRef.current;
+    const parallaxEl = parallaxRef.current;
+    const scrollWrap = scrollWrapRef.current;
+    if (!section || !entrance || !parallaxEl || !scrollWrap) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
+    // 1. GSAP Load Entrance + ScrollTrigger Zoom
     const ctx = gsap.context(() => {
-      gsap.to(jarWrap, {
-        scale: 1.12,
-        y: 36,
+      gsap.fromTo(
+        entrance,
+        { y: 36, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }
+      );
+
+      gsap.to(scrollWrap, {
+        scale: 1.09,
+        y: -24,
         ease: "power2.inOut",
         scrollTrigger: {
           trigger: section,
@@ -40,17 +65,53 @@ export function HeroSection() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    // 2. Subtle 2D pointer parallax (max ±8px, zero flat 3D rotation, zero React state)
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetX = Math.max(-8, Math.min(8, nx * 8));
+      targetY = Math.max(-8, Math.min(8, ny * 8));
+    };
+
+    const onMouseLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.07;
+      curY += (targetY - curY) * 0.07;
+      parallaxEl.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    section.addEventListener("mousemove", onMouseMove, { passive: true });
+    section.addEventListener("mouseleave", onMouseLeave);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      ctx.revert();
+      cancelAnimationFrame(rafId);
+      section.removeEventListener("mousemove", onMouseMove);
+      section.removeEventListener("mouseleave", onMouseLeave);
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[88vh] pt-24 pb-6 flex flex-col justify-between bg-gradient-to-br from-[#FFF9EF] via-[#F3E8D4] to-[#F7DFB9] bg-kalamkari-subtle"
+      className="relative min-h-[90vh] pt-24 pb-6 flex flex-col justify-between bg-gradient-to-br from-[#FFF9EF] via-[#F3E8D4] to-[#F7DFB9] bg-kalamkari-subtle"
     >
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 py-6">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-4 py-4">
         {/* Left Copy */}
-        <div className="lg:col-span-6 text-center lg:text-left">
+        <div className="lg:col-span-6 text-center lg:text-left z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2E5A27]/10 border border-[#2E5A27]/30 text-[#2E5A27] text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#E7A51C]" />
             <span>100% Cold-Pressed Oil • No Preservatives</span>
@@ -79,53 +140,51 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Photorealistic Studio Pickle Jar */}
-        <div className="lg:col-span-6 flex items-center justify-center">
+        {/* Right Oversized Transparent Mango Avakaya Jar (45-55% desktop width) */}
+        <div className="lg:col-span-6 flex items-center justify-center relative z-10">
           <div
-            ref={jarWrapRef}
-            className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] aspect-square mx-auto"
+            ref={scrollWrapRef}
+            className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[600px] xl:max-w-[660px] h-[380px] sm:h-[460px] lg:h-[600px] xl:h-[660px] flex items-center justify-center"
           >
-            {/* Subtle warm studio glow behind jar */}
+            {/* Soft Warm Radial Glow */}
             <div
               aria-hidden="true"
-              className="absolute inset-6 rounded-full bg-radial from-[#E7A51C]/25 via-[#B92720]/10 to-transparent blur-2xl pointer-events-none"
+              className="absolute inset-8 rounded-full bg-radial from-[#E7A51C]/25 via-[#FFF9EF]/40 to-transparent blur-3xl pointer-events-none"
             />
 
-            {/* Gentle GPU-composited floating jar */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl border-2 border-[#E7A51C]/35 bg-[#FFF9EF]"
-            >
-              <Image
-                src="/images/hero/hero-jar.webp"
-                alt="Amma Avakaya Classic Mango Pickle in a transparent glass jar with golden sesame oil and red chilli masala"
-                fill
-                priority
-                sizes="(max-width: 768px) 90vw, 480px"
-                className="object-cover object-center"
-              />
-            </motion.div>
+            {/* Entrance + Pointer Parallax + Subtle Float/Sway */}
+            <div ref={entranceRef} className="relative w-full h-full flex items-center justify-center">
+              <div ref={parallaxRef} className="relative w-full h-full flex items-center justify-center">
+                <div
+                  className={`relative w-full h-full hero-jar-float ${
+                    !inView ? "hero-jar-paused" : ""
+                  }`}
+                >
+                  <Image
+                    src="/images/hero/hero-avakaya-jar.webp"
+                    alt="Amma Avakaya — Large transparent glass jar of Andhra Mango Avakaya pickle with maroon lid and golden oil"
+                    fill
+                    priority
+                    placeholder="blur"
+                    blurDataURL={JAR_BLUR_DATA_URL}
+                    sizes="(max-width: 768px) 90vw, (max-width: 1280px) 560px, 660px"
+                    className="object-contain select-none"
+                  />
+                </div>
+              </div>
+            </div>
 
-            {/* Subtle floating golden oil droplet & mustard seed accents */}
-            <motion.span
+            {/* Soft Realistic Ground Shadow */}
+            <div
               aria-hidden="true"
-              animate={{ y: [0, -10, 0], opacity: [0.7, 1, 0.7] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-2 right-8 w-3.5 h-3.5 rounded-full bg-[#E7A51C] shadow-sm pointer-events-none"
-            />
-            <motion.span
-              aria-hidden="true"
-              animate={{ y: [0, 8, 0], opacity: [0.6, 0.95, 0.6] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-              className="absolute bottom-8 -left-2 w-2.5 h-2.5 rounded-full bg-[#4A2B1B] pointer-events-none"
+              className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[54%] h-7 rounded-full bg-[#4A2B1B]/25 blur-md pointer-events-none"
             />
           </div>
         </div>
       </div>
 
       {/* Scroll Hint & Muggu Border */}
-      <div className="max-w-7xl mx-auto w-full px-4 flex flex-col items-center gap-2.5 mt-4">
+      <div className="max-w-7xl mx-auto w-full px-4 flex flex-col items-center gap-2.5 mt-4 relative z-0">
         <a
           href="#farm-to-jar"
           className="text-xs font-semibold text-[#4A2B1B]/80 hover:text-[#B92720] transition-colors"

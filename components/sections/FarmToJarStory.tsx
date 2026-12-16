@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { SplitText } from "@/components/ui/SplitText";
 
@@ -43,7 +43,7 @@ const STAGES = [
   },
   {
     step: "06",
-    title: "Traditional Amma Avakaya Ready",
+    title: "Ready-to-Serve Mango Avakaya",
     desc: "Zero preservatives, airtight spill-proof glass jars ready for your dining table.",
     image: "/images/story/stage-06.webp",
   },
@@ -58,6 +58,7 @@ const BADGES = [
 export function FarmToJarStory() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -82,22 +83,22 @@ export function FarmToJarStory() {
     <section
       id="farm-to-jar"
       ref={containerRef}
-      className="relative py-20 bg-[#FFF9EF] border-b border-[#E7A51C]/30"
+      className="relative py-20 bg-[#FDF8EE] border-b border-[#F2A900]/30"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#2E5A27]">
-            From Farm to Jar
+            Our Traditional Preparation Process
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-serif font-extrabold text-[#4A2B1B]">
-            <SplitText text="Every Spoon Holds Ammamma's Love" />
+          <h2 className="mt-2 text-3xl sm:text-4xl font-serif font-extrabold text-[#3B2314]">
+            <SplitText text="From Farm to Jar" />
           </h2>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             {BADGES.map((badge) => (
               <span
                 key={badge}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F3E8D4] border border-[#E7A51C]/50 text-xs font-bold text-[#4A2B1B]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4E9D5] border border-[#F2A900]/50 text-xs font-bold text-[#3B2314]"
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5A27]" />
                 {badge}
@@ -107,71 +108,74 @@ export function FarmToJarStory() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* 6 Narrative Stages on Left */}
-          <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
+          {/* 6 Narrative Stage Buttons on Left */}
+          <div className="lg:col-span-6 space-y-4 order-2 lg:order-1">
             {STAGES.map((stage, idx) => {
               const isActive = activeStage === idx;
               return (
-                <div
+                <button
                   key={stage.step}
+                  type="button"
                   onClick={() => setActiveStage(idx)}
-                  className={`story-stage-card p-6 rounded-3xl border-2 transition-transform duration-300 cursor-pointer ${
+                  aria-pressed={isActive}
+                  className={`story-stage-card w-full text-left p-5 sm:p-6 rounded-3xl border-2 transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-white border-[#B92720] shadow-md scale-[1.01]"
-                      : "bg-[#F3E8D4]/55 border-[#E7A51C]/25 opacity-80 hover:opacity-100"
+                      ? "bg-white border-[#B3261E] shadow-md"
+                      : "bg-[#F4E9D5]/55 border-[#F2A900]/25 opacity-85 hover:opacity-100"
                   }`}
                 >
                   <div className="flex items-start gap-4">
                     <span
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center font-serif font-extrabold text-lg shrink-0 transition-colors ${
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center font-serif font-extrabold text-base shrink-0 transition-colors ${
                         isActive
-                          ? "bg-[#B92720] text-[#FFF9EF]"
-                          : "bg-[#E7A51C]/25 text-[#4A2B1B]"
+                          ? "bg-[#B3261E] text-[#FDF8EE]"
+                          : "bg-[#F2A900]/25 text-[#3B2314]"
                       }`}
                     >
                       {stage.step}
                     </span>
                     <div>
-                      <h3 className="text-xl font-serif font-bold text-[#4A2B1B]">
+                      <h3 className="text-lg sm:text-xl font-serif font-bold text-[#3B2314]">
                         {stage.title}
                       </h3>
-                      <p className="mt-1.5 text-sm sm:text-base text-[#4A2B1B]/80 leading-relaxed">
+                      <p className="mt-1 text-sm text-[#3B2314]/80 leading-relaxed">
                         {stage.desc}
                       </p>
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
 
-          {/* Sticky Photorealistic Story Stage Image on Right */}
-          <div className="lg:col-span-6 lg:sticky lg:top-28 h-[340px] sm:h-[460px] rounded-3xl bg-[#F3E8D4] border-2 border-[#E7A51C]/40 overflow-hidden relative shadow-lg order-1 lg:order-2">
+          {/* Sticky Documentary Stage Image on Right */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28 aspect-[4/3] w-full rounded-3xl bg-[#F4E9D5] border-2 border-[#F2A900]/40 overflow-hidden relative shadow-lg order-1 lg:order-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.step}
-                initial={{ opacity: 0.35, scale: 1.03 }}
+                initial={shouldReduceMotion ? false : { opacity: 0.45, scale: 1.02 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.35 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0.45 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
                 className="relative w-full h-full"
               >
                 <Image
                   src={current.image}
-                  alt={current.title}
+                  alt={`${current.title} — ${current.desc}`}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4A2B1B]/75 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#3B2314]/80 via-transparent to-transparent" />
               </motion.div>
             </AnimatePresence>
 
-            <div className="absolute bottom-5 left-5 right-5 flex justify-between items-center pointer-events-none z-10">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#4A2B1B]/90 text-[#FFF9EF] text-xs font-bold">
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2 pointer-events-none z-10">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#3B2314]/90 text-[#FDF8EE] text-xs font-bold">
                 Stage {current.step} / 06
               </span>
-              <span className="px-4 py-1.5 rounded-full bg-[#E7A51C] text-[#4A2B1B] text-xs font-bold shadow-sm">
+              <span className="px-4 py-1.5 rounded-full bg-[#F2A900] text-[#3B2314] text-xs font-bold shadow-sm">
                 {current.title}
               </span>
             </div>

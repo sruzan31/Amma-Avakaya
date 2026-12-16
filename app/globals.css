@@ -36,7 +36,8 @@
 }
 
 html {
-  scroll-behavior: auto; /* Synced via Lenis + GSAP ticker */
+  scroll-behavior: auto;
+  /* Synced via Lenis + GSAP ticker */
 }
 
 body {
@@ -49,13 +50,16 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--cream-dark);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--chilli);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--chilli-dark);
 }
@@ -73,6 +77,7 @@ body {
   0% {
     transform: translate3d(0%, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -89,10 +94,31 @@ body {
   animation-play-state: paused;
 }
 
+/* Lightweight Hero Jar Animations (GPU transform only) */
+@keyframes hero-jar-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.5deg);
+  }
+}
+
+.hero-jar-float {
+  animation: hero-jar-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-jar-paused {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .hero-jar-float {
     animation: none;
   }
+
   *,
   *::before,
   *::after {
