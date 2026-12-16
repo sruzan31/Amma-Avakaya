@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Plus, Minus, Trash2, MessageCircle, ArrowRight, Sparkles } from "lucide-react";
 import { useAppStore } from "@/lib/store";
@@ -109,10 +110,15 @@ export function CartDrawer() {
                     className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#D49B27]/25 shadow-xs"
                   >
                     <div
-                      className="w-11 h-12 rounded-xl flex items-center justify-center text-white font-serif font-bold text-sm shrink-0"
-                      style={{ backgroundColor: item.color }}
+                      className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-[#E7A51C]/30 bg-[#FFF9EF]"
                     >
-                      {item.weight}
+                      <Image
+                        src={item.image || `/images/products/${item.slug}.webp`}
+                        alt={item.nameEn}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="font-bold text-sm text-[#3B2314] truncate">

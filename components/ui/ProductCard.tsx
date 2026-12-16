@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ShoppingBag, Check, Flame } from "lucide-react";
-import { SceneFallback } from "@/components/3d/SceneFallback";
 import { useAppStore, WeightOption } from "@/lib/store";
 
 export interface Product {
@@ -24,6 +24,7 @@ export interface Product {
   color: string;
   accentColor: string;
   featured: boolean;
+  image: string;
 }
 
 const WEIGHTS: WeightOption[] = ["250g", "500g", "1kg"];
@@ -47,6 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         price: product.prices[weight],
         color: product.color,
         category: product.category,
+        image: product.image,
       },
       { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
     );
@@ -56,62 +58,63 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <motion.article
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="group relative rounded-3xl bg-white border border-[#D49B27]/30 shadow-sm overflow-hidden flex flex-col"
+      className="group relative rounded-3xl bg-white border border-[#E7A51C]/30 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col"
     >
       {/* Top Veg / Non-veg & Spice Badges */}
       <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between pointer-events-none">
         <span
-          className={`w-5 h-5 rounded-sm border-2 flex items-center justify-center bg-white ${
-            product.isVeg ? "border-[#2E5A27]" : "border-[#B3261E]"
+          className={`w-5 h-5 rounded-sm border-2 flex items-center justify-center bg-white/95 ${
+            product.isVeg ? "border-[#2E5A27]" : "border-[#B92720]"
           }`}
           title={product.isVeg ? "Vegetarian" : "Non-Vegetarian"}
         >
           <span
             className={`w-2.5 h-2.5 rounded-full ${
-              product.isVeg ? "bg-[#2E5A27]" : "bg-[#B3261E]"
+              product.isVeg ? "bg-[#2E5A27]" : "bg-[#B92720]"
             }`}
           />
         </span>
 
         <span
-          className="px-2 py-0.5 rounded-full bg-[#FDF8EE] border border-[#D49B27]/40 text-xs flex items-center gap-0.5"
+          className="px-2 py-0.5 rounded-full bg-[#FFF9EF]/95 border border-[#E7A51C]/40 text-xs flex items-center gap-0.5"
           title={`Spice level: ${product.spiceLevel}`}
         >
           {Array.from({ length: spiceCount }).map((_, i) => (
-            <Flame key={i} className="w-3 h-3 text-[#B3261E] fill-[#B3261E]" />
+            <Flame key={i} className="w-3 h-3 text-[#B92720] fill-[#B92720]" />
           ))}
         </span>
       </div>
 
-      {/* Lightweight Illustrated Jar Preview (GPU transform only on hover) */}
+      {/* Photorealistic Studio Product Image */}
       <Link
         href={`/products/${product.slug}`}
-        className="block h-52 w-full bg-gradient-to-b from-[#F4E9D5]/75 to-[#FDF8EE]/40 flex items-center justify-center cursor-pointer overflow-hidden"
+        className="block relative h-60 w-full bg-[#FFF9EF] overflow-hidden cursor-pointer"
         aria-label={product.nameEn}
       >
-        <div className="transition-transform duration-300 group-hover:scale-105">
-          <SceneFallback
-            color={product.color}
-            label={product.nameEn}
-            sublabel={`${weight} • Handmade`}
-          />
-        </div>
+        <Image
+          src={product.image}
+          alt={`${product.nameEn} — handmade traditional jar`}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          loading="lazy"
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+        />
       </Link>
 
       {/* Card Body */}
       <div className="p-5 flex-1 flex flex-col">
         <Link
           href={`/products/${product.slug}`}
-          className="block group-hover:text-[#B3261E] transition-colors"
+          className="block group-hover:text-[#B92720] transition-colors"
         >
-          <h3 className="text-lg font-serif font-bold text-[#3B2314] leading-snug">
+          <h3 className="text-lg font-serif font-bold text-[#4A2B1B] leading-snug">
             {product.nameEn}
           </h3>
         </Link>
 
-        <p className="mt-2 text-xs text-[#5E3A24] line-clamp-2 flex-1">
+        <p className="mt-2 text-xs text-[#4A2B1B]/80 line-clamp-2 flex-1">
           {product.descriptionEn}
         </p>
 
@@ -124,8 +127,8 @@ export function ProductCard({ product }: { product: Product }) {
               onClick={() => setWeight(w)}
               className={`flex-1 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                 weight === w
-                  ? "bg-[#3B2314] text-[#FDF8EE] border-[#3B2314]"
-                  : "bg-[#FDF8EE] text-[#3B2314] border-[#D49B27]/40 hover:border-[#B3261E]"
+                  ? "bg-[#4A2B1B] text-[#FFF9EF] border-[#4A2B1B]"
+                  : "bg-[#FFF9EF] text-[#4A2B1B] border-[#E7A51C]/40 hover:border-[#B92720]"
               }`}
             >
               {w}
@@ -135,7 +138,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Price + Add to Cart */}
         <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-xl font-extrabold text-[#B3261E]">
+          <span className="text-xl font-extrabold text-[#B92720]">
             ₹{product.prices[weight]}
           </span>
 
@@ -145,7 +148,7 @@ export function ProductCard({ product }: { product: Product }) {
             className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
               added
                 ? "bg-[#2E5A27] text-white"
-                : "bg-[#B3261E] hover:bg-[#8A1B14] text-[#FDF8EE]"
+                : "bg-[#B92720] hover:bg-[#8A1B14] text-[#FFF9EF]"
             }`}
           >
             {added ? (

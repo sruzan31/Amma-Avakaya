@@ -12,6 +12,7 @@ export interface CartItem {
   quantity: number;
   color: string;
   category: string;
+  image?: string;
 }
 
 export interface FlyTarget {
